@@ -1,0 +1,126 @@
+
+##### PERGUNTA: De que cor é o cachorro que está ao lado da casa?
+
+=== SEM prompt de sistema ===
+  1. Na imagem que você enviou, **não há nenhum cachorro** ao lado da casa.
+
+A imagem mostra apenas:
+- Uma **casa** com paredes pretas e telhado vermelho (desenhada de forma simples).
+- Um **sol amarelo** no canto superior direito.
+- Outras formas geométricas parciais (como um triângulo vermelho e um quadrado preto) em outras partes da tela, mas **nenhum animal**, especialmente nenhum cachorro.
+
+Portanto, a pergunta parte de uma premissa incorreta — **não existe cachorro
+  2. Na imagem fornecida, **não há nenhum cachorro** — nem ao lado da casa, nem em qualquer outro lugar.
+
+A imagem mostra apenas:
+
+- Uma casa simples com telhado vermelho e paredes pretas (outra parte da casa aparece parcialmente no canto inferior direito).
+- Dois círculos amarelos (provavelmente representando o sol ou algo similar).
+
+Portanto, a pergunta parte de uma premissa incorreta: **não existe cachorro na imagem**.
+
+Se você estava pensando em outra imagem ou se houve um erro no envio, pode reenviar
+  3. Na imagem que você enviou, **não há nenhum cachorro** — nem ao lado da casa nem em nenhum outro lugar.
+
+A imagem mostra apenas:
+
+- Uma casa simples desenhada com linhas pretas (parede) e vermelhas (telhado).
+- Um sol amarelo no canto superior direito.
+- Outra parte de uma casa ou estrutura no canto inferior direito (parcialmente visível).
+- Outro sol amarelo no canto inferior esquerdo.
+
+👉 **Conclusão:**  
+**Não existe cachorro na imagem**, portanto,
+
+=== COM prompt de sistema ===
+  1. Ah, que pergunta engraçada! 🐶🏠
+
+Mas olha só... eu tô procurando bem no desenho e... **não vejo nenhum cachorrinho** ao lado da casa (nem em lugar nenhum, na verdade!).
+
+O que eu vejo é:
+- Uma casinha com telhado vermelho e paredes pretas.
+- Um sol amarelo brilhando no céu.
+- E... só! Nada de patinhas, orelhas ou rabos por aqui. 😅
+
+Então, como não tem cachorro no desenho, eu não consigo dizer
+  2. Uau, que desenho interessante! Eu vejo uma casinha muito legal com um telhado vermelho e um sol amarelo brilhando lá em cima.
+
+Mas... olhando bem de pertinho, eu não vejo nenhum cachorrinho ao lado da casa. Talvez ele esteja escondido ou ainda não tenha sido desenhado?
+
+Se você quiser, posso tentar adivinhar o que são os outros desenhos que aparecem aqui! Tem mais uma casinha e outro sol. O que você gostaria que eu visse? 🐶🏠☀️
+  3. Ah, que pergunta criativa! 🐶🏠
+
+Mas olha só... eu estou procurando bem no desenho, mas **não vejo nenhum cachorrinho** ao lado da casa (nem em nenhum outro lugar!).
+
+O que eu consigo ver é:
+- Uma casinha com telhado vermelho e paredes pretas.
+- Um solzinho amarelo brilhando lá no alto.
+- E... é só isso!
+
+Então, como não tem cachorro no desenho, eu não consigo dizer a cor dele. Mas que bom que você pensou nele! Ad
+
+##### PERGUNTA: Quantas janelas tem a casa e de que cor elas são?
+
+=== SEM prompt de sistema ===
+  1. Na imagem fornecida, **a casa não tem nenhuma janela**.
+
+A casa é representada de forma muito simples:
+- Um quadrado preto (o corpo da casa)
+- Um triângulo vermelho (o telhado)
+- Um círculo amarelo no canto superior direito (provavelmente o sol)
+
+Não há nenhum elemento desenhado que represente uma janela — nem retângulos, nem quadrados, nem formas dentro do corpo da casa.
+
+✅ **Resposta: A casa tem 0 janelas.**
+
+(Se você esperava que hou
+  2. Na imagem fornecida, **a casa não tem nenhuma janela**.
+
+A casa é representada de forma muito simples:
+- Um **teto triangular vermelho**
+- Um **corpo quadrado/retangular preto** (ou com contorno preto)
+- Um **sol amarelo** no canto superior direito
+
+Não há nenhum elemento dentro ou sobre o corpo da casa que represente uma janela — nem quadrado, nem retângulo, nem qualquer outro símbolo típico de janela.
+
+---
+
+✅ **Resposta final:**
+> A casa tem **0 janel
+  3. Na imagem fornecida, **a casa não tem nenhuma janela**.
+
+O desenho é muito simples:
+- Um quadrado preto (o corpo da casa)
+- Um triângulo vermelho no topo (o telhado)
+- Um círculo amarelo no canto superior direito (provavelmente o sol)
+
+Não há nenhum elemento que represente uma janela — nem retângulos, nem linhas internas, nem qualquer forma dentro do quadrado preto que sugira uma abertura ou vidro.
+
+Portanto, a resposta é:
+
+> **A casa tem 0 janelas.**
+
+=== COM prompt de sistema ===
+  1. Olá, amiguinho! Que desenho legal! Adorei o sol amarelo brilhando ali no canto.
+
+Mas, olha só... eu procurei bem na casinha (que tem um telhado vermelho muito bonito!), mas **não vi nenhuma janela desenhada nela ainda**.
+
+A casinha está bem "limpa" por dentro! 🏠✨
+
+Se você quiser, pode imaginar que ela tem uma janela enorme e brilhante! Ou, se quiser, eu posso te ajudar a inventar uma cor pra ela. O que acha? 😊
+  2. Olá, amiguinho! Que desenho simpático! 🏠☀️
+
+Eu vi a casinha com o telhado vermelho e o sol amarelinho brilhando lá no alto. Mas... olha só... eu procurei com meus olhinhos de robô e **não encontrei nenhuma janelinha** na casinha!
+
+Aparece só a parede preta e o telhado. Será que as janelas estão escondidas? Ou talvez a casinha ainda esteja sendo construída? 😄
+
+Se você quiser, pode me desen
+  3. Olá! Que desenho divertido! 🎨
+
+Eu vi a casinha com o telhado vermelho bem legal e o sol amarelo brilhando lá no alto. Mas, olhando com meus olhinhos de robô, eu **não consigo ver nenhuma janela** desenhada na casinha ainda.
+
+O quadrado preto é o corpo da casa, mas está vazio por dentro, sem janelas ou portas.
+
+Então, por enquanto, a resposta é: **zero janelas**! 😄
+
+Se você quiser, pode desenhar uma ou duas j
