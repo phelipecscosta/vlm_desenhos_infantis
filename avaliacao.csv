@@ -1,0 +1,5 @@
+﻿arquivo,campo,esperado,vlm,acertou,fala_crianca,palpite,confianca,problemas
+teste_casinha.png,tema_principal,casa,casa,True,é uma casinha com sol,Acho que você desenhou uma casinha com um sol amarelo brilhando lá no alto!,alta,
+teste_casinha.png,cenario,externo,externo,True,é uma casinha com sol,Acho que você desenhou uma casinha com um sol amarelo brilhando lá no alto!,alta,
+teste_casinha.png,periodo,dia,dia,True,é uma casinha com sol,Acho que você desenhou uma casinha com um sol amarelo brilhando lá no alto!,alta,
+teste_casinha.png,qtd_pessoas,0,0,True,é uma casinha com sol,Acho que você desenhou uma casinha com um sol amarelo brilhando lá no alto!,alta,
