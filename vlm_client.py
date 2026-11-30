@@ -1,4 +1,5 @@
 # vlm_client.py — conversa com o VLM do Groq (funções adaptadas do notebook Aula 09)
+# Modelo do notebook; dá para trocar pelo .env (VISION_MODEL=...) sem mexer no código
 import base64
 import io
 import json
