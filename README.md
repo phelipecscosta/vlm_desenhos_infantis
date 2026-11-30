@@ -52,9 +52,8 @@ Protótipo mais rápido: `st.file_uploader` e `st.camera_input` prontos, e `st.s
 Pré-requisitos: Python 3.11+ e uma chave gratuita do Groq (https://console.groq.com → API Keys).
 
 ```bash
-git clone https://github.com/<seu-usuario>/VC_aplicacao_VLM.git
-cd VC_aplicacao_VLM
-
+git clone https://github.com/phelipecscosta/vlm_desenhos_infantis.git
+cd vlm_desenhos_infantis
 # Opção A — pip
 python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/Mac: source .venv/bin/activate)
@@ -89,7 +88,21 @@ Outros scripts:
 
 ## Avaliação
 
-⏳ *Preencher após os testes com os desenhos reais: nº de desenhos, acurácia por campo e placar do jogo.*
+**Conjunto de teste:** 9 desenhos (4 fáceis, 3 difíceis, 2 memes desenhados), gabarito anotado antes de rodar o modelo (`exemplos/gabarito.csv`). Modelo: `qwen/qwen3.8-27b` nas duas versões.
+
+- **v1** (prompt inicial): acurácia de 82% nos 7 desenhos autorais (`avaliacao_v1.csv`)
+- **v2** (regras de prioridade entre categorias e tom mais natural): **96%** nos 7 autorais (`avaliacao.csv`)
+
+| Campo | v1 | v2 |
+| --- | --- | --- |
+| tema_principal | 57% | 86% |
+| cenario | 100% | 100% |
+| periodo | 86% | 100% |
+| qtd_pessoas | 86% | 100% |
+
+**Placar do jogo** (as crianças julgaram cada palpite): Robô 4 × 3 Crianças.
+
+A maioria dos erros da v1 (4 de 5) não era do modelo, e sim de **regras de categoria não escritas**: um símbolo do Batman é "símbolo" ou "animal"? Deixar as regras explícitas no prompt resolveu esses casos.
 
 ## Erros reais e limitações
 
@@ -97,9 +110,11 @@ Outros scripts:
 
 **Premissa falsa direta** ("de que cor é o cachorro?" sem cachorro; "quantas janelas?" sem janelas): o modelo negou corretamente em 24/24 respostas, com e sem prompt de sistema. Evidências em `resultados_premissa.txt`.
 
-**Erro 2** — ⏳ *preencher após os desenhos reais.*
+**Erro 2 — contagem instável entre execuções.** O mesmo desenho de futebol (12 jogadores), no mesmo modelo, foi contado como **11** na v1 e **12** na v2, sem nenhuma mudança na regra de contagem. Curiosidade: 11 é exatamente um time de futebol; uma hipótese é que o conhecimento de mundo "puxe" a contagem. **Mitigação:** não usar a contagem como resultado principal do jogo; o palpite e o tema são o que a criança julga.
 
-Outras limitações: contagem instável entre execuções, custo em tokens por imagem e limite por minuto do plano gratuito.
+**O "campeão" do jogo — Meteoro burro.** Nas duas versões, o robô viu "um animal" por causa das orelhas e da cauda que a criança desenhou no meteoro, mesmo com a regra "objetos com orelhas continuam sendo o objeto". É o limite entre o que está visível e a intenção de quem desenhou.
+
+Outras limitações: custo de ~2.800 tokens por foto real; a cota gratuita de 200 mil tokens/dia (~70 fotos) acabou durante o desenvolvimento e exigiu planejar as chamadas restantes. O app e o `avaliar.py` tratam esse limite e informam quanto tempo esperar.
 
 ## Privacidade e segurança
 
