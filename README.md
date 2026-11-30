@@ -86,6 +86,12 @@ Outros scripts:
 | `prints/` | capturas do app funcionando |
 | `apresentacao.md` | roteiro da apresentação |
 
+## Demonstração
+
+| Sem chave: erro claro | Robô acertou | Robô errou (caiu na piada) | Placar e histórico |
+| --- | --- | --- | --- |
+| ![Sem chave](prints/01_sem_chave.png) | ![Acertou](prints/02_acertou.png) | ![Errou](prints/03_errou.png) | ![Placar](prints/04_placar.png) |
+
 ## Avaliação
 
 **Conjunto de teste:** 9 desenhos (4 fáceis, 3 difíceis, 2 memes desenhados), gabarito anotado antes de rodar o modelo (`exemplos/gabarito.csv`). Modelo: `qwen/qwen3.8-27b` nas duas versões.
