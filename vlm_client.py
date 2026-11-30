@@ -9,7 +9,7 @@ import time
 import groq
 from dotenv import load_dotenv
 from groq import Groq
-from PIL import Image
+from PIL import Image, ImageOps
 
 # ---------- Configuração ----------
 load_dotenv()  # lê o arquivo .env e coloca GROQ_API_KEY nas variáveis de ambiente
@@ -18,7 +18,8 @@ if not API_KEY:
     raise RuntimeError("GROQ_API_KEY não encontrada: crie o arquivo .env (veja o .env.example).")
 
 client = Groq(api_key=API_KEY)
-VISION_MODEL = "qwen/qwen3.8-27b"   # modelo do notebook (alternativa: "qwen/qwen3.6-27b")
+# Modelo do notebook; dá para trocar pelo .env (ex.: VISION_MODEL=qwen/qwen3.6-27b) sem mexer no código
+VISION_MODEL = os.getenv("VISION_MODEL", "qwen/qwen3.8-27b")
 
 ULTIMO_USO = None                   # guarda o consumo de tokens da última chamada
 USAR_PARAMS_RACIOCINIO = True       # vira False sozinho se o modelo não aceitar esses parâmetros
@@ -27,7 +28,7 @@ USAR_PARAMS_RACIOCINIO = True       # vira False sozinho se o modelo não aceita
 # ---------- Pré-processamento ----------
 def img_para_data_url(img, lado_max=1024, qualidade=90):
     """Reduz a imagem para no máximo 1024 px e a converte em texto base64 (formato aceito pela API)."""
-    im = img.convert("RGB")          # PNG com transparência não pode ser salvo como JPEG
+    im = ImageOps.exif_transpose(img).convert("RGB")  # gira conforme o EXIF do celular
     im.thumbnail((lado_max, lado_max))
     buf = io.BytesIO()
     im.save(buf, format="JPEG", quality=qualidade)
@@ -63,9 +64,13 @@ def perguntar_vlm(prompt, imagens=(), sistema=None, json_mode=False,
                 USAR_PARAMS_RACIOCINIO = False
                 continue
             raise
-        except groq.RateLimitError:  # limite do plano gratuito: espera e tenta de novo
-            espera = 20 * (t + 1)
-            print(f"  (limite de taxa do plano gratuito: aguardando {espera}s...)")
+        except groq.RateLimitError as e:
+            # O Groq informa no cabeçalho "retry-after" quantos segundos faltam
+            espera = int(float(e.response.headers.get("retry-after", 20 * (t + 1))))
+            if espera > 120:  # limite diário: esperar aqui não adianta
+                raise RuntimeError(f"Limite de uso do Groq atingido. Tente de novo em ~{espera // 60 + 1} min. "
+                                   f"Detalhe: {e}") from e
+            print(f"  (limite de taxa: aguardando {espera}s...)\n  Mensagem do Groq: {e}")
             time.sleep(espera)
     else:
         raise RuntimeError("Não foi possível obter resposta após várias tentativas (limite de taxa).")

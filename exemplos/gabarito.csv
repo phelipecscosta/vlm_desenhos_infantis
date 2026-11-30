@@ -1,2 +1,10 @@
-﻿arquivo,fala_crianca,tema_principal,cenario,periodo,qtd_pessoas
-teste_casinha.png,é uma casinha com sol,casa,externo,dia,0
+﻿arquivo,dificuldade,fala_crianca,tema_principal,cenario,periodo,qtd_pessoas
+Simbolo_do_batman_errado.jpeg,facil,É o símbolo do batmam errado,simbolo_logo,indefinido,indefinido,0
+Simbolo_do_batman_certo.jpeg,facil,É o símbolo do batmam certo,simbolo_logo,indefinido,indefinido,0
+Jogo_de_futebol.jpeg,facil,É um jogo de futebol,esporte,externo,indefinido,12
+Tubarao_branco.jpeg,facil,É um tubarão branco,animal,indefinido,indefinido,0
+Peixe-galinha.jpeg,dificil,É um peixe galinha,animal,indefinido,indefinido,0
+Meteoro_burro.jpeg,dificil,"É um meteoro burro, veja as orelhas!",espaco_ceu,indefinido,indefinido,0
+Meteoro_doido.jpeg,dificil,"É um meteoro doido, veja o redemoinho dentro",espaco_ceu,externo,noite,0
+Picasonica.jpg,meme,Pica-pau + sonic + mônica = Picasonica,fantasia_personagem,indefinido,indefinido,0
+Picalonga.jpg,meme,Pikachu + pernalonga = pikalonga,fantasia_personagem,indefinido,indefinido,0

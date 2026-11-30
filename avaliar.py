@@ -21,7 +21,7 @@ for _, g in gabarito.iterrows():
     print(f"Analisando {arquivo}...")
     try:
         img = Image.open(PASTA / arquivo)
-        dados, problemas = validar(extrair_json(perguntar_vlm(PROMPT, img, sistema=SISTEMA, json_mode=True)))
+        dados, problemas = validar(extrair_json(perguntar_vlm(PROMPT, img, sistema=SISTEMA, json_mode=True, max_tokens=300)))
     except Exception as e:  # imagem ausente, JSON quebrado, erro da API: registra e segue
         dados, problemas = {}, [f"ERRO: {e}"]
 
@@ -30,7 +30,7 @@ for _, g in gabarito.iterrows():
         esperado = str(g[campo]).strip().lower()
         vlm = "" if dados.get(campo) is None else str(dados[campo]).strip().lower()
         linhas.append({
-            "arquivo": arquivo, "campo": campo, "esperado": esperado, "vlm": vlm,
+            "arquivo": arquivo, "dificuldade": g.get("dificuldade", ""), "campo": campo, "esperado": esperado, "vlm": vlm,
             "acertou": esperado == vlm,
             "fala_crianca": g.get("fala_crianca", ""), "palpite": dados.get("palpite", ""),
             "confianca": dados.get("confianca", ""), "problemas": "; ".join(problemas),
@@ -43,4 +43,6 @@ df.to_csv("avaliacao.csv", index=False, encoding="utf-8-sig")   # utf-8-sig: abr
 print("\nAcurácia por campo:")
 print(df.groupby("campo")["acertou"].mean().map("{:.0%}".format).to_string())
 print(f"\nAcurácia geral: {df['acertou'].mean():.0%}  |  desenhos: {df['arquivo'].nunique()}")
+print("\nAcurácia por dificuldade:")
+print(df.groupby("dificuldade")["acertou"].mean().map("{:.0%}".format).to_string())
 print("Detalhes salvos em avaliacao.csv")

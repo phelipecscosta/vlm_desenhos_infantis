@@ -66,15 +66,15 @@ if foto:
         try:
             with st.spinner("Hmm... deixa eu pensar..."):
                 dados, problemas = validar(extrair_json(
-                    perguntar_vlm(PROMPT, img, sistema=SISTEMA, json_mode=True)))
+                    perguntar_vlm(PROMPT, img, sistema=SISTEMA, json_mode=True, max_tokens=300)))
             ss.resultado = {"dados": dados, "problemas": problemas}
             st.rerun()
         except groq.AuthenticationError:
             st.error("🔑 Chave da API inválida. Confira a GROQ_API_KEY no arquivo .env.")
         except groq.APIConnectionError:
             st.error("📡 Sem conexão com a internet ou com o serviço de IA. Tente de novo.")
-        except RuntimeError:  # o vlm_client já tentou várias vezes por causa do limite de uso
-            st.error("⏳ O robô está cansado (limite de uso gratuito). Espere 1 minuto e tente de novo.")
+        except RuntimeError as e:  # limite de uso do Groq (o vlm_client explica quanto esperar)
+            st.error(f"⏳ O robô está cansado (limite de uso gratuito). {str(e).split(' Detalhe:')[0]}")
         except ValueError:    # inclui JSON quebrado (json.JSONDecodeError)
             st.error("🤪 O robô se confundiu. Clique em Adivinhar de novo.")
         except Exception as e:
