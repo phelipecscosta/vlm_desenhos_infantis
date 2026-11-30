@@ -2,12 +2,14 @@
 
 Prática 4 — Visão Computacional (CESAR School) · Aplicação com VLM
 
-> **Para crianças (acompanhadas de um adulto) que querem desafiar a IA, o app recebe a foto de um desenho e devolve o palpite do VLM em linguagem infantil, mais um JSON com tema, cenário, período e número de pessoas. A criança diz se o robô acertou e o app mostra o placar.**
+> **Para crianças (acompanhadas de um adulto) que querem praticar desenhos claros e caprichados, o app recebe a foto de um desenho e devolve o palpite do VLM em linguagem infantil, mais um JSON com tema, cenário, período e número de pessoas. Se o robô entende o desenho, a criança ganha o ponto; se não entende, o ponto fica com o robô.**
 
 ## Problema e usuário
 
 - **Usuário:** crianças de 3 a 10 anos, sempre com um adulto por perto (pais, professores).
-- **Problema:** brincar e aprender, na prática, o que uma IA consegue (e não consegue) "ver". O jogo também testa um caso difícil para modelos de visão: **desenhos infantis**, que são muito diferentes das fotos usadas no treinamento.
+- **Problema:** incentivar a criança a desenhar com **clareza e capricho** — o robô funciona como um "leitor" que ela tenta fazer entender. Ao mesmo tempo, o jogo mostra na prática o que uma IA consegue (e não consegue) "ver" em **desenhos infantis**, que são muito diferentes das fotos usadas no treinamento.
+- **Por que essa regra de pontuação:** se o ponto fosse do robô quando acerta, a criança seria incentivada a desenhar mal só para enganá-lo. Premiando a criança quando o robô entende, o jogo incentiva o desenho claro.
+- **desenhos infantis**, que são muito diferentes das fotos usadas no treinamento.
 
 ## Por que um VLM (e não só YOLO ou CLIP)
 
@@ -24,7 +26,8 @@ Prática 4 — Visão Computacional (CESAR School) · Aplicação com VLM
 3. **Prompt:** prompt de sistema (robô gentil, não inventar, não comentar sobre a criança) + tarefa com esquema JSON fixo — `prompts.py`
 4. **VLM via API:** Groq, com `json_mode` e nova tentativa em limite de taxa — `vlm_client.py`
 5. **Validação:** confere campos e valores permitidos — `validar()` em `prompts.py`
-6. **Interface:** palpite, botões "Acertou / Errou", placar Robô × Crianças e histórico — `app.py`
+6. **Interface:** palpite, botões "Acertou / Errou", placar Crianças × Robô (criança pontua quando o robô entende o desenho) e histórico — `app.py`
+7. **Cache em disco:** cada foto é identificada pelo seu hash (SHA-256); uma foto já analisada é lida de `cache_respostas/` sem chamar a API — `app.py`
 
 ### Esquema de saída (JSON)
 
@@ -51,6 +54,7 @@ Protótipo mais rápido: `st.file_uploader` e `st.camera_input` prontos, e `st.s
 
 Pré-requisitos: Python 3.11+ e uma chave gratuita do Groq (https://console.groq.com → API Keys).
 
+
 ```bash
 git clone https://github.com/phelipecscosta/vlm_desenhos_infantis.git
 cd vlm_desenhos_infantis
@@ -72,6 +76,7 @@ Outros scripts:
 
 - `python avaliar.py` — roda o prompt em todos os desenhos de `exemplos/` e compara com `exemplos/gabarito.csv` → `avaliacao.csv`
 - `python teste_premissa.py` — teste de alucinação com premissa falsa → `resultados_premissa.txt`
+- `python semear_cache.py` — transforma os resultados já obtidos (`avaliacao.csv`) em respostas salvas do app, para a demo rodar sem gastar tokens
 
 ## Estrutura
 
@@ -85,6 +90,8 @@ Outros scripts:
 | `exemplos/` | desenhos de teste + `gabarito.csv` |
 | `prints/` | capturas do app funcionando |
 | `apresentacao.md` | roteiro da apresentação |
+| `semear_cache.py` | gera o cache do app a partir do `avaliacao.csv` (0 tokens) |
+| `cache_respostas/` | respostas salvas do modelo, uma por foto (só JSON, sem imagens) |
 
 ## Demonstração
 
@@ -106,7 +113,9 @@ Outros scripts:
 | periodo | 86% | 100% |
 | qtd_pessoas | 86% | 100% |
 
-**Placar do jogo** (as crianças julgaram cada palpite): Robô 4 × 3 Crianças.
+**Placar do jogo** (9 desenhos; as crianças julgaram cada palpite; criança pontua quando o robô entende): **Crianças 3 × 6 Robô.**
+
+**Métrica × julgamento humano.** O modelo acertou 96% dos campos, mas "entendeu" a criança em só 3 de 9 desenhos: a categoria pode estar certa sem que o palpite capture a intenção. O caso mais curioso: nos dois símbolos do Batman o `tema_principal` foi `simbolo_logo` (correto), mas o robô disse "símbolo do Batman" para o desenho **errado** (✅ para as crianças) e "símbolo de morcego" para o **certo** (❌).
 
 A maioria dos erros da v1 (4 de 5) não era do modelo, e sim de **regras de categoria não escritas**: um símbolo do Batman é "símbolo" ou "animal"? Deixar as regras explícitas no prompt resolveu esses casos.
 
@@ -121,6 +130,10 @@ A maioria dos erros da v1 (4 de 5) não era do modelo, e sim de **regras de cate
 **O "campeão" do jogo — Meteoro burro.** Nas duas versões, o robô viu "um animal" por causa das orelhas e da cauda que a criança desenhou no meteoro, mesmo com a regra "objetos com orelhas continuam sendo o objeto". É o limite entre o que está visível e a intenção de quem desenhou.
 
 Outras limitações: custo de ~2.800 tokens por foto real; a cota gratuita de 200 mil tokens/dia (~70 fotos) acabou durante o desenvolvimento e exigiu planejar as chamadas restantes. O app e o `avaliar.py` tratam esse limite e informam quanto tempo esperar.
+
+**O robô é um juiz imperfeito.** A regra do jogo assume que, se o robô não entendeu, o desenho não estava claro. Mas no Meteoro burro o desenho era claro para qualquer pessoa — as orelhas eram uma piada intencional — e o robô errou nas três execuções. O ponto foi para o robô por uma limitação do **modelo**, não da criança. Num uso real, o adulto deveria poder "anular" a rodada nesses casos.
+
+**Custo e cache.** Cada foto custa ~2.800 tokens, e a cota gratuita acabou durante o desenvolvimento. Por isso o app guarda cada resposta em disco (`cache_respostas/`): repetir um desenho já analisado não gasta tokens, e a demonstração com os 7 desenhos de teste roda com custo zero.
 
 ## Privacidade e segurança
 

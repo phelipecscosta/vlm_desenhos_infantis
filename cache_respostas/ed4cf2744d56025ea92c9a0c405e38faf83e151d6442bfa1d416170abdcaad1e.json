@@ -1,0 +1,19 @@
+{
+  "dados": {
+    "palpite": "Acho que você desenhou um coelho amarelo segurando uma cenoura!",
+    "tema_principal": "fantasia_personagem",
+    "cenario": "indefinido",
+    "periodo": "indefinido",
+    "qtd_pessoas": 0,
+    "elementos": [
+      "coelho",
+      "cenoura",
+      "orelhas",
+      "cauda",
+      "bigodes",
+      "pés"
+    ],
+    "confianca": "alta"
+  },
+  "problemas": []
+}

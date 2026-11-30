@@ -1,0 +1,18 @@
+{
+  "dados": {
+    "palpite": "Acho que você desenhou um personagem de desenho animado dando um tchauzito!",
+    "tema_principal": "fantasia_personagem",
+    "cenario": "indefinido",
+    "periodo": "indefinido",
+    "qtd_pessoas": 0,
+    "elementos": [
+      "personagem",
+      "cabelo rosa",
+      "luvas brancas",
+      "tênis",
+      "gesto de tchau"
+    ],
+    "confianca": "alta"
+  },
+  "problemas": []
+}

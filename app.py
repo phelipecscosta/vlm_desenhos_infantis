@@ -1,5 +1,10 @@
-# app.py — jogo "A IA adivinha seu desenho!" (interface Streamlit)
+# app.py — jogo "Sou um robô que tenta adivinhar o seu desenho" (interface Streamlit)
 # Uso: uv run streamlit run app.py
+import hashlib
+import io
+import json
+from pathlib import Path
+
 import groq
 import streamlit as st
 from PIL import Image, UnidentifiedImageError
@@ -14,32 +19,58 @@ except RuntimeError as e:
     st.stop()
 from prompts import PROMPT, SISTEMA, validar
 
+# ---------- Cache em disco: a mesma foto nunca é enviada duas vezes ----------
+PASTA_CACHE = Path("cache_respostas")
+PASTA_CACHE.mkdir(exist_ok=True)
+
+
+def analisar(imagem_bytes):
+    """Devolve (dados, problemas, veio_do_cache). Foto já vista: lê do disco, sem gastar tokens."""
+    chave = hashlib.sha256(imagem_bytes).hexdigest()          # "impressão digital" da foto
+    arquivo = PASTA_CACHE / f"{chave}.json"
+    if arquivo.exists():
+        salvo = json.loads(arquivo.read_text(encoding="utf-8"))
+        return salvo["dados"], salvo["problemas"], True
+    img = Image.open(io.BytesIO(imagem_bytes))
+    dados, problemas = validar(extrair_json(
+        perguntar_vlm(PROMPT, img, sistema=SISTEMA, json_mode=True, max_tokens=300)))
+    arquivo.write_text(json.dumps({"dados": dados, "problemas": problemas}, ensure_ascii=False, indent=2),
+                       encoding="utf-8")
+    return dados, problemas, False
+
+
 # ---------- Memória do jogo (sobrevive aos recarregamentos do Streamlit) ----------
 ss = st.session_state
-ss.setdefault("placar", {"Robô": 0, "Crianças": 0})
-ss.setdefault("historico", [])      # lista de rodadas já respondidas
-ss.setdefault("resultado", None)    # palpite atual, ainda sem resposta da criança
-ss.setdefault("chave_foto", None)   # identifica a foto atual, para limpar o palpite ao trocar de foto
+ss.setdefault("placar", {"Crianças": 0, "Robô": 0})
+ss.setdefault("historico", [])
+ss.setdefault("resultado", None)
+ss.setdefault("chave_foto", None)
 
-# ---------- Barra lateral: placar e histórico ----------
+# Comemoração: precisa aparecer DEPOIS do recarregamento, senão some
+if ss.pop("comemorar", False):
+    st.balloons()
+
+# ---------- Barra lateral: placar, regra e histórico ----------
 with st.sidebar:
     st.header("🏆 Placar")
+    st.caption("🧒 ganham quando o robô entende o desenho · 🤖 ganha quando não entende")
     c1, c2 = st.columns(2)
-    c1.metric("🤖 Robô", ss.placar["Robô"])
-    c2.metric("🧒 Crianças", ss.placar["Crianças"])
+    c1.metric("🧒 Crianças", ss.placar["Crianças"])
+    c2.metric("🤖 Robô", ss.placar["Robô"])
     if st.button("🔄 Zerar jogo"):
-        ss.placar, ss.historico, ss.resultado = {"Robô": 0, "Crianças": 0}, [], None
+        ss.placar, ss.historico, ss.resultado = {"Crianças": 0, "Robô": 0}, [], None
         st.rerun()
 
     st.header("📜 Histórico")
     for r in reversed(ss.historico):
         st.image(r["miniatura"], width=100)
-        st.caption(f"{'✅ Acertou' if r['acertou'] else '❌ Errou'} — {r['palpite']}")
+        st.caption(f"{'✅ Entendeu' if r['acertou'] else '❌ Não entendeu'} — {r['palpite']}")
 
 # ---------- Tela principal ----------
 st.title("Sou um robô que tenta adivinhar o seu desenho 🤖")
 st.caption("👨‍👩‍👧 Use com um adulto por perto: a foto do desenho é enviada a um serviço de IA na internet. "
            "Fotografe só o papel, sem rostos e sem nomes.")
+st.write("✏️ **Desenhe com capricho:** se eu entender o seu desenho, **você ganha o ponto!**")
 
 # st.radio executa SÓ a opção escolhida: a câmera só liga quando for selecionada
 modo = st.radio("Como você quer mostrar o desenho?", ["📁 Enviar foto", "📷 Câmera"], horizontal=True)
@@ -65,9 +96,8 @@ if foto:
     if ss.resultado is None and st.button("🔮 Adivinhar!", type="primary"):
         try:
             with st.spinner("Hmm... deixa eu pensar..."):
-                dados, problemas = validar(extrair_json(
-                    perguntar_vlm(PROMPT, img, sistema=SISTEMA, json_mode=True, max_tokens=300)))
-            ss.resultado = {"dados": dados, "problemas": problemas}
+                dados, problemas, do_cache = analisar(foto.getvalue())
+            ss.resultado = {"dados": dados, "problemas": problemas, "cache": do_cache}
             st.rerun()
         except groq.AuthenticationError:
             st.error("🔑 Chave da API inválida. Confira a GROQ_API_KEY no arquivo .env.")
@@ -75,7 +105,7 @@ if foto:
             st.error("📡 Sem conexão com a internet ou com o serviço de IA. Tente de novo.")
         except RuntimeError as e:  # limite de uso do Groq (o vlm_client explica quanto esperar)
             st.error(f"⏳ O robô está cansado (limite de uso gratuito). {str(e).split(' Detalhe:')[0]}")
-        except ValueError:    # inclui JSON quebrado (json.JSONDecodeError)
+        except ValueError:         # inclui JSON quebrado
             st.error("🤪 O robô se confundiu. Clique em Adivinhar de novo.")
         except Exception as e:
             st.error(f"😵 Erro inesperado: {e}")
@@ -86,6 +116,8 @@ if foto and isinstance(ss.resultado, dict):
     st.subheader(dados.get("palpite") or "Hmm, não consegui adivinhar...")
     if dados.get("confianca") == "baixa":
         st.info("🤔 Esse foi difícil! Não tenho muita certeza.")
+    if ss.resultado.get("cache"):
+        st.caption("♻️ Resposta já salva deste desenho: não gastou tokens.")
 
     st.write("**E aí, acertei?**")
     b1, b2 = st.columns(2)
@@ -96,12 +128,13 @@ if foto and isinstance(ss.resultado, dict):
         resposta = False
 
     if resposta is not None:
-        ss.placar["Robô" if resposta else "Crianças"] += 1
+        # NOVA REGRA: robô entendeu → ponto para a criança (desenho claro); não entendeu → ponto para o robô
+        ss.placar["Crianças" if resposta else "Robô"] += 1
         miniatura = img.copy()
         miniatura.thumbnail((150, 150))
         ss.historico.append({"palpite": dados.get("palpite", ""), "acertou": resposta, "miniatura": miniatura})
-        ss.resultado = "respondido"   # marca a rodada como encerrada
-        st.balloons() if not resposta else st.snow()
+        ss.resultado = "respondido"
+        ss.comemorar = resposta   # balões quando a criança ganha o ponto
         st.rerun()
 
     with st.expander("🔍 Detalhes (JSON do modelo)"):
