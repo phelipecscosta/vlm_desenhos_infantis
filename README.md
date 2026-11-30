@@ -89,7 +89,6 @@ Outros scripts:
 | `teste_premissa.py` | teste de premissa falsa → `resultados_premissa.txt` |
 | `exemplos/` | desenhos de teste + `gabarito.csv` |
 | `prints/` | capturas do app funcionando |
-| `apresentacao.md` | roteiro da apresentação |
 | `semear_cache.py` | gera o cache do app a partir do `avaliacao.csv` (0 tokens) |
 | `cache_respostas/` | respostas salvas do modelo, uma por foto (só JSON, sem imagens) |
 
